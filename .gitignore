@@ -1,0 +1,18 @@
+# Live Minecraft world runtime data (do NOT track save progress)
+/data/
+dimensions/
+players/
+region/
+entities/
+poi/
+level.dat
+level.dat_old
+session.lock
+icon.png
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db

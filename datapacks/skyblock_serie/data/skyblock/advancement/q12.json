@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:q9",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "text": "Magnate del Cielo"
+    },
+    "description": {
+      "text": "Reune 2000 SkyCoins"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

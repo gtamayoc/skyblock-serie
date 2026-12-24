@@ -1,0 +1,28 @@
+name: Validate Skyblock Serie
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build clean world and validate
+        run: |
+          python tools/build_skyblock_world.py --output /tmp/skyblock_ci
+          python tools/validate_skyblock.py --world-dir /tmp/skyblock_ci
+
+      - name: Validate tracked datapack matches builder output
+        run: |
+          diff -ru datapacks/skyblock_serie /tmp/skyblock_ci/datapacks/skyblock_serie

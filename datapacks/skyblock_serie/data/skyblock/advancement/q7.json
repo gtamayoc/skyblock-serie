@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:q4",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "text": "Viajero del Nether"
+    },
+    "description": {
+      "text": "Entra al Nether Skyblock"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+name: Sugerencia / Nueva característica
+description: Propón una nueva isla, misión, evento o mejora para la serie
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe tu idea
+      description: ¿Qué te gustaría añadir o mejorar en Skyblock Serie?
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: ¿Cómo mejora la serie o la interacción con la audiencia?
+    validations:
+      required: false

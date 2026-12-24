@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:q1",
+  "display": {
+    "icon": {
+      "id": "minecraft:cactus"
+    },
+    "title": {
+      "text": "Explorador del Desierto"
+    },
+    "description": {
+      "text": "Visita la Isla del Desierto"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

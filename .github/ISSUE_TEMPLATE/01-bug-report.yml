@@ -1,0 +1,31 @@
+name: Reporte de bug
+description: Reporta un error, crash o comportamiento extraño en Skyblock Serie
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen del problema
+      description: ¿Qué ocurrió exactamente?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Indica qué comando, isla o botón usaste.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs relevantes (`logs/latest.log` o crash report)
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Horizon / Minecraft
+      placeholder: "26.4.1 (Horizon Nightly)"
+    validations:
+      required: true

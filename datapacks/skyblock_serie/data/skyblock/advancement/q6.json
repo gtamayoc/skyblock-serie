@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:q3",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_mushroom"
+    },
+    "title": {
+      "text": "Minero de Setas"
+    },
+    "description": {
+      "text": "Visita la Isla de Setas"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+function skyblock:world/build_overworld_islands
+function skyblock:world/build_secret_island
+function skyblock:world/build_nether_islands
+schedule function skyblock:world/cleanup_forceload 20t

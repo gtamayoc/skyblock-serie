@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:cobblestone"
+    },
+    "title": {
+      "text": "Picapedrero"
+    },
+    "description": {
+      "text": "Mina 64 adoquines"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

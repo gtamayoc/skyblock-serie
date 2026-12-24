@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:q7",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "text": "Santuario del End"
+    },
+    "description": {
+      "text": "Visita el Santuario del Portal del End"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

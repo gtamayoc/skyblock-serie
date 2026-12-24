@@ -1,0 +1,12 @@
+execute if score @s sb_quest matches 11 run function skyblock:quests/claim_1
+execute if score @s sb_quest matches 12 run function skyblock:quests/claim_2
+execute if score @s sb_quest matches 13 run function skyblock:quests/claim_3
+execute if score @s sb_quest matches 14 run function skyblock:quests/claim_4
+execute if score @s sb_quest matches 15 run function skyblock:quests/claim_5
+execute if score @s sb_quest matches 16 run function skyblock:quests/claim_6
+execute if score @s sb_quest matches 17 run function skyblock:quests/claim_7
+execute if score @s sb_quest matches 18 run function skyblock:quests/claim_8
+execute if score @s sb_quest matches 19 run function skyblock:quests/claim_9
+execute if score @s sb_quest matches 20 run function skyblock:quests/claim_10
+execute if score @s sb_quest matches 21 run function skyblock:quests/claim_11
+execute if score @s sb_quest matches 22 run function skyblock:quests/claim_12
