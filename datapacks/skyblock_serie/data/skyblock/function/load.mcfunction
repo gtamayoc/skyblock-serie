@@ -55,6 +55,13 @@ scoreboard objectives add sb_hud trigger
 scoreboard objectives add sb_book trigger
 scoreboard objectives modify sb_sidebar displayname {"text":"Skyblock Serie","color":"gold","bold":true}
 scoreboard objectives setdisplay sidebar sb_sidebar
+scoreboard players reset * sb_sidebar
+scoreboard players display name Dia sb_sidebar {"text":"Dia","color":"yellow"}
+scoreboard players display name SkyCoins sb_sidebar {"text":"SkyCoins","color":"gold"}
+scoreboard players display name Nivel_Isla sb_sidebar {"text":"Nivel Isla","color":"aqua"}
+scoreboard players display name Misiones sb_sidebar {"text":"Misiones","color":"green"}
+scoreboard players display name Muertes sb_sidebar {"text":"Muertes","color":"red"}
+scoreboard players display name Evento_min sb_sidebar {"text":"Prox. Evento (min)","color":"light_purple"}
 team add sb_r0
 team modify sb_r0 prefix {"text":"[Novato] ","color":"gray"}
 team modify sb_r0 color gray

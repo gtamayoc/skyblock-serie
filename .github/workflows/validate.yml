@@ -26,3 +26,7 @@ jobs:
       - name: Validate tracked datapack matches builder output
         run: |
           diff -ru datapacks/skyblock_serie /tmp/skyblock_ci/datapacks/skyblock_serie
+
+      - name: Run local save manager self-test
+        run: |
+          python tools/manage_save.py self-test

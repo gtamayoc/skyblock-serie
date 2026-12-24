@@ -47,6 +47,26 @@ python tools/validate_skyblock.py
 
 Dentro del juego ejecuta `/reload` (o sal y vuelve a entrar al mundo).
 
+## Probar el mundo, guardar respaldos locales y reiniciar progreso
+
+Puedes explorar y probar todo el mapa tranquilo y luego volver a un **Día 1 limpio** antes de grabar el Episodio 1 usando `tools/manage_save.py` (los respaldos se guardan en `.backups/`, ignorado por Git):
+
+```bash
+# Crear un respaldo local con nombre y nota
+python tools/manage_save.py backup ep0-pruebas --note "Antes de reiniciar para grabar"
+
+# Ver todos tus respaldos locales
+python tools/manage_save.py list
+
+# Restaurar un respaldo previo (crea copia de seguridad automática antes)
+python tools/manage_save.py restore ep0-pruebas
+
+# Reiniciar el mundo a Día 1 limpio (crea copia de seguridad automática antes)
+python tools/manage_save.py reset
+```
+
+> **Nota:** Cierra el mundo en Horizon antes de ejecutar `restore` o `reset` para evitar conflictos con `session.lock`.
+
 ## Comandos `/trigger` disponibles
 
 | Comando | Acción |

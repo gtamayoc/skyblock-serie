@@ -3,6 +3,16 @@
 Todos los cambios notables en **Skyblock Serie** se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-24
+
+### Corregido
+- **Etiqueta legible de próximo evento en el sidebar:** reemplazados `Prox_Evt_m` y `Day` por `scoreboard players display name` persistentes en español (`Dia`, `SkyCoins`, `Nivel Isla`, `Misiones`, `Muertes`, `Prox. Evento (min)` / `Evento (Pausa)`), sin reiniciar `* sb_sidebar` cada segundo.
+- **Redondeo de minutos restantes:** ahora se calcula `(#timer + 1199) / 1200` para evitar mostrar `0` durante el último minuto antes de un evento.
+
+### Añadido
+- **Gestor local de respaldos y reinicio (`tools/manage_save.py`):** subcomandos `backup`, `list`, `restore`, `reset` (con respaldo automático previo y verificación de `session.lock`) y `self-test` integrado en CI.
+- **Validaciones anti-regresión:** `tools/validate_skyblock.py` ahora comprueba JSON de `scoreboard players display name`, ausencia de `Prox_Evt_m`/`Day sb_sidebar` y presencia de `tools/manage_save.py`.
+
 ## [0.1.1] - 2026-12-24
 
 ### Corregido

@@ -251,9 +251,12 @@ def main() -> int:
         (re.compile(r"\btime\s+query\s+day\b"), "forbidden 'time query day' (returns ticks in Horizon 26.4.1; use time query gametime)"),
         (re.compile(r"\bif\s+score\s+@s\s+sb_q\d+\s+matches\s+0\b"), "fragile 'matches 0' on quest score (use 'unless score @s sb_qN matches 1..2')"),
         (re.compile(r"\bif\s+score\s+@s\s+sb_daily_id\b"), "wrong selector '@s sb_daily_id' (use '#daily sb_daily_id')"),
+        (re.compile(r"\bProx_Evt_m\b"), "unreadable sidebar label 'Prox_Evt_m' (use Evento_min with display name)"),
+        (re.compile(r"\bDay\s+sb_sidebar\b"), "mixed-language sidebar label 'Day sb_sidebar' (use Dia with display name)"),
     ]
     snbt_cmds = ("give ", "tellraw ", "summon ", "setblock ", "title ")
     tellraw_re = re.compile(r"\btellraw\s+\S+\s+(.*)$")
+    dispname_re = re.compile(r"\bscoreboard\s+players\s+display\s+name\s+\S+\s+\S+\s+(.*)$")
 
     for fn_path in fn_files:
         lines = fn_path.read_text(encoding="utf-8").splitlines()
@@ -284,6 +287,21 @@ def main() -> int:
                     json.loads(tm.group(1))
                 except Exception as exc:
                     errors.append(f"{fn_path.relative_to(SB_FN)}:{idx}: invalid tellraw JSON ({exc})")
+            dm = dispname_re.search(line)
+            if dm:
+                try:
+                    json.loads(dm.group(1))
+                except Exception as exc:
+                    errors.append(f"{fn_path.relative_to(SB_FN)}:{idx}: invalid display name JSON ({exc})")
+
+    # 6. Sidebar readability & local save manager checks
+    sidebar_txt = (SB_FN / "ui" / "sidebar_update.mcfunction").read_text(encoding="utf-8") if (SB_FN / "ui" / "sidebar_update.mcfunction").is_file() else ""
+    load_txt = (SB_FN / "load.mcfunction").read_text(encoding="utf-8") if (SB_FN / "load.mcfunction").is_file() else ""
+    combined_hud = load_txt + "\n" + sidebar_txt
+    require("Prox. Evento (min)" in combined_hud, "Sidebar must define readable display name 'Prox. Evento (min)'")
+    require("scoreboard players reset * sb_sidebar" not in sidebar_txt, "sidebar_update.mcfunction must not reset sb_sidebar every second")
+    if (WORLD_DIR / "tools" / "build_skyblock_world.py").is_file():
+        require((WORLD_DIR / "tools" / "manage_save.py").is_file(), "Missing tools/manage_save.py for local backup/reset")
 
     if errors:
         print(f"VALIDATION FAILED with {len(errors)} error(s):")
